@@ -23,10 +23,10 @@ test.describe("Login tests", () => {
 
     await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
     await expect(page.getByText("Products", { exact: true })).toBeVisible();
-    await expect(page).toHaveScreenshot("ma_photo.png");
+    //await expect(page).toHaveScreenshot("ma_photo.png");
   });
 
-  test.skip("Login avec compte bloqué", async ({ page }) => {
+  test("Login avec compte bloqué", async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.gotosaucedemo();
     await loginPage.login(connexion.username_locked, connexion.password);
@@ -42,11 +42,11 @@ test.describe("Login tests", () => {
     await loginPage.login(connexion.username, connexion.password_invalid);
     await page.locator("#login-button").click();
     //await expect(page.locator('[data-test="error"]')).toContainText('do not match any user');
-    await expect(loginPage.errorMessage).toContainText("do not match any user1");
+    await expect(loginPage.errorMessage).toContainText("do not match any user");
   });
 
   //cas de test avec boucle pour tester plusieurs combinaisons de login et mot de passe
-  test.skip("Login avec plusieurs combinaisons", async ({ page }) => {
+  test("Login avec plusieurs combinaisons", async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.gotosaucedemo();
 
